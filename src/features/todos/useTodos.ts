@@ -25,7 +25,7 @@ export function useCreateTodo(listId: number) {
       const { data } = await apiClient.post<Todo>(`/lists/${listId}/todos`, payload)
       return data
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos', listId] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos', listId], exact: false }),
   })
 }
 
@@ -36,7 +36,7 @@ export function useUpdateTodo(listId: number) {
       const { data: updated } = await apiClient.put<Todo>(`/todos/${todoId}`, data)
       return updated
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos', listId] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos', listId], exact: false }),
   })
 }
 
@@ -46,6 +46,6 @@ export function useDeleteTodo(listId: number) {
     mutationFn: async (todoId: number) => {
       await apiClient.delete(`/todos/${todoId}`)
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos', listId] }),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['todos', listId], exact: false }),
   })
 }
