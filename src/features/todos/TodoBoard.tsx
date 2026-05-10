@@ -3,6 +3,7 @@ import { useTodos } from './useTodos'
 import { TodoItem } from './TodoItem'
 import { FilterBar } from './FilterBar'
 import { CreateTodoModal } from './CreateTodoModal'
+import { TagFilter } from '../../components/tags/TagFilter'
 import type { Priority, Status } from '../../api/types'
 
 interface Props {
@@ -40,10 +41,7 @@ export function TodoBoard({ listId }: Props) {
         onStatusChange={setStatus}
       />
 
-      {/* TagFilter placeholder — will be replaced with real TagFilter in Task 10 */}
-      <div style={{ padding: '8px 12px', marginBottom: 12, border: '1px dashed #d1d5db', borderRadius: 6, color: '#9ca3af', fontSize: 13 }}>
-        Tags filter — not yet implemented
-      </div>
+      <TagFilter />
 
       {isLoading && <p style={{ color: '#9ca3af' }}>Loading…</p>}
       {todos?.length === 0 && !isLoading && (
