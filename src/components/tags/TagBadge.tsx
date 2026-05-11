@@ -4,9 +4,22 @@ interface Props {
   tag: Tag
 }
 
-// TODO: Implement TagBadge as part of the add-tags feature.
-// See specs/add-tags/ in todo-meta for the implementation spec.
-// When complete, this should render a colored pill badge with the tag name.
-export function TagBadge(_props: Props) {
-  return null
+export function TagBadge({ tag }: Props) {
+  return (
+    <span
+      data-testid="tag-badge"
+      style={{
+        backgroundColor: tag.color,
+        color: '#fff',
+        borderRadius: 12,
+        padding: '2px 8px',
+        fontSize: 12,
+        fontWeight: 500,
+        lineHeight: 1.6,
+        display: 'inline-block',
+      }}
+    >
+      {tag.name}
+    </span>
+  )
 }
