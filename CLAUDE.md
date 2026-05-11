@@ -51,6 +51,14 @@ npm run generate-api
 
 This runs `openapi-ts` and writes to `src/api/generated/`.
 
+## Design reference
+
+UI decisions (colors, spacing, component style, layout) should follow `DESIGN.md` at the repo root. Check it before implementing any visual changes.
+
+## Testing UI changes
+
+Use the **Playwright MCP server** to test UI changes in a real browser. After making frontend changes, drive the browser through the affected flows to verify behavior — don't rely solely on TypeScript compilation or static analysis.
+
 ## Known stubs
 
 `src/components/tags/TagBadge.tsx` — renders `null`. Referenced in `TodoItem.tsx` but produces no output.
