@@ -11,13 +11,13 @@ export default function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div style={{ display: 'flex', height: '100vh', fontFamily: 'system-ui, sans-serif' }}>
+      <div style={{ display: 'flex', height: '100vh', background: '#fdfcfc' }}>
         <ListSidebar selectedListId={selectedListId} onSelectList={setSelectedListId} />
-        <main style={{ flex: 1, padding: '24px', overflowY: 'auto' }}>
+        <main style={{ flex: 1, padding: '24px', overflowY: 'auto', background: '#fdfcfc', color: '#424245' }}>
           {selectedListId ? (
             <TodoBoard listId={selectedListId} />
           ) : (
-            <p style={{ color: '#6b7280' }}>Select a list to get started.</p>
+            <p style={{ color: '#9a9898', fontSize: 14 }}>Select a list to get started.</p>
           )}
         </main>
       </div>

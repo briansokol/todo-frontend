@@ -25,12 +25,12 @@ export function TodoBoard({ listId }: Props) {
   return (
     <div>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-        <h1 style={{ margin: 0, fontSize: 20 }}>Todos</h1>
+        <h1 style={{ margin: 0, fontSize: 16, fontWeight: 700, color: '#201d1d' }}>Todos</h1>
         <button
           onClick={() => setShowModal(true)}
-          style={{ background: '#3b82f6', color: 'white', border: 'none', borderRadius: 6, padding: '8px 16px', cursor: 'pointer' }}
+          style={{ background: '#201d1d', color: '#fdfcfc', border: 'none', borderRadius: 4, padding: '4px 12px', cursor: 'pointer', fontFamily: 'inherit', fontSize: 14, lineHeight: 2 }}
         >
-          + New Todo
+          [+] New Todo
         </button>
       </div>
 
@@ -43,9 +43,9 @@ export function TodoBoard({ listId }: Props) {
 
       <TagFilter />
 
-      {isLoading && <p style={{ color: '#9ca3af' }}>Loading…</p>}
+      {isLoading && <p style={{ color: '#9a9898', fontSize: 14 }}>Loading…</p>}
       {todos?.length === 0 && !isLoading && (
-        <p style={{ color: '#9ca3af' }}>No todos yet. Create one above.</p>
+        <p style={{ color: '#9a9898', fontSize: 14 }}>No todos yet. Create one above.</p>
       )}
       {todos?.map(todo => <TodoItem key={todo.id} todo={todo} listId={listId} />)}
 

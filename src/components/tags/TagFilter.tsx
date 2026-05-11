@@ -7,9 +7,9 @@ export function TagFilter() {
       style={{
         padding: '8px 12px',
         marginBottom: 12,
-        border: '1px dashed #d1d5db',
-        borderRadius: 6,
-        color: '#9ca3af',
+        border: '1px dashed rgba(15,0,0,0.12)',
+        borderRadius: 0,
+        color: '#9a9898',
         fontSize: 13,
       }}
     >
