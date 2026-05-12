@@ -4,6 +4,7 @@ import { useTagsList } from './useTags'
 import { TodoItem } from './TodoItem'
 import { FilterBar } from './FilterBar'
 import { CreateTodoModal } from './CreateTodoModal'
+import { CreateTagModal } from './CreateTagModal'
 import { TagFilter } from '../../components/tags/TagFilter'
 import type { Priority, Status, Tag } from '../../api/types'
 
@@ -15,6 +16,7 @@ export function TodoBoard({ listId }: Props) {
   const [priority, setPriority] = useState<Priority | ''>('')
   const [status, setStatus] = useState<Status | ''>('')
   const [showModal, setShowModal] = useState(false)
+  const [showTagModal, setShowTagModal] = useState(false)
   const [selectedTag, setSelectedTag] = useState<Tag | null>(null)
 
   const filters = {
@@ -48,18 +50,29 @@ export function TodoBoard({ listId }: Props) {
         onStatusChange={setStatus}
       />
 
-      <TagFilter
-        tags={tags}
-        selectedTagId={selectedTag?.id ?? null}
-        onSelectTag={(tagId) => {
-          if (tagId === null) {
-            setSelectedTag(null)
-          } else {
-            const tag = (tags ?? []).find(t => t.id === tagId) ?? null
-            setSelectedTag(tag)
-          }
-        }}
-      />
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 8 }}>
+        <div style={{ flex: 1 }}>
+          <TagFilter
+            tags={tags}
+            selectedTagId={selectedTag?.id ?? null}
+            onSelectTag={(tagId) => {
+              if (tagId === null) {
+                setSelectedTag(null)
+              } else {
+                const tag = (tags ?? []).find(t => t.id === tagId) ?? null
+                setSelectedTag(tag)
+              }
+            }}
+          />
+        </div>
+        <button
+          data-testid="new-tag-btn"
+          onClick={() => setShowTagModal(true)}
+          style={{ background: 'none', border: '1px dashed rgba(15,0,0,0.2)', borderRadius: 4, padding: '4px 10px', fontSize: 12, color: '#9a9898', cursor: 'pointer', fontFamily: 'inherit', whiteSpace: 'nowrap', marginTop: 1 }}
+        >
+          + new tag
+        </button>
+      </div>
 
       {isLoading && <p style={{ color: '#9a9898', fontSize: 14 }}>Loading…</p>}
       {visible?.length === 0 && !isLoading && (
@@ -68,6 +81,7 @@ export function TodoBoard({ listId }: Props) {
       {visible?.map(todo => <TodoItem key={todo.id} todo={todo} listId={listId} />)}
 
       {showModal && <CreateTodoModal listId={listId} onClose={() => setShowModal(false)} />}
+      {showTagModal && <CreateTagModal onClose={() => setShowTagModal(false)} />}
     </div>
   )
 }
