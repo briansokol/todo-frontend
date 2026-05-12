@@ -15,8 +15,8 @@ React SPA for the Todo App, built with Vite and TypeScript.
 Requires the backend running on :8000 (use `todo-infra` or `make dev` in `todo-backend`):
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm dev
 ```
 
 The Vite dev server proxies `/api/*` → `http://localhost:8000/*`.
@@ -46,7 +46,7 @@ The types in `src/api/types.ts` are hand-written to match `todo-contracts/openap
 To regenerate them automatically from the spec:
 
 ```bash
-npm run generate-api
+pnpm generate-api
 ```
 
 This runs `openapi-ts` and writes to `src/api/generated/`.

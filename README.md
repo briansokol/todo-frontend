@@ -22,14 +22,14 @@ docker compose up
 Or start just the backend from `todo-backend/` with `make dev`, then:
 
 ```bash
-npm install
-npm run dev   # Vite dev server on :3000, proxies /api/* → :8000
+pnpm install
+pnpm dev   # Vite dev server on :3000, proxies /api/* → :8000
 ```
 
 ## Building for production
 
 ```bash
-npm run build   # outputs to dist/
+pnpm build   # outputs to dist/
 ```
 
 ## Project structure
@@ -51,5 +51,5 @@ src/
 Types in `src/api/types.ts` are hand-written to match `todo-contracts/openapi.yaml`. To regenerate from the spec:
 
 ```bash
-npm run generate-api   # writes to src/api/generated/
+pnpm generate-api   # writes to src/api/generated/
 ```

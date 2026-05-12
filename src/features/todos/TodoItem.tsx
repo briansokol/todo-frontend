@@ -1,5 +1,6 @@
 import { useUpdateTodo, useDeleteTodo } from './useTodos'
 import { TagBadge } from '../../components/tags/TagBadge'
+import { TagPicker } from '../../components/tags/TagPicker'
 import type { Todo, Status } from '../../api/types'
 
 interface Props {
@@ -60,8 +61,8 @@ export function TodoItem({ todo, listId }: Props) {
             {todo.due_date && (
               <span style={{ fontSize: 12, color: '#9a9898' }}>Due {todo.due_date}</span>
             )}
-            {/* Tags — TagBadge renders null until add-tags feature is complete */}
             {todo.tags.map(tag => <TagBadge key={tag.id} tag={tag} />)}
+            <TagPicker todoId={todo.id} attachedTags={todo.tags} />
           </div>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginLeft: 12 }}>
